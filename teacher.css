@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* HEADER */
+.header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2f855a;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.logo span {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* HAMBURGER - hidden on desktop */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 40px;
+    color: #2f855a;
+}
+
+/* NAV LINKS - visible on desktop */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #2f855a;
+}
+
+/* SECTION */
+.section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 80px 5%;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 50px;
+}
+
+/* DEPARTMENT HEAD */
+.head-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+.head-card {
+    background: #2f855a;
+    color: white;
+    padding: 40px;
+    width: 320px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.head-card:hover {
+    transform: translateY(-6px);
+}
+
+.head-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 15px;
+}
+
+/* TEACHER CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 95px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #2f855a;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+.footer {
+    background: #1a202c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .section h2 {
+        font-size: 38px;
+    }
+
+    .head-card {
+        width: 280px;
+        padding: 30px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    /* Show hamburger */
+    .hamburger {
+        display: block;
+    }
+
+    /* Hide nav links by default */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: white;
+        text-align: center;
+        padding: 10px 0;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    /* Show when active */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        padding: 10px 0;
+    }
+
+    .section h2 {
+        font-size: 32px;
+    }
+
+    .head-card {
+        width: 90%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
